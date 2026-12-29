@@ -1,0 +1,3 @@
+@extends('layouts.app')
+@section('title',$news->title)
+@section('content')<article class="article-wrap"><a href="{{ route('news.index') }}" class="back-link">← Kembali ke berita</a><div class="section-kicker">BERITA DESA · {{ $news->published_at->translatedFormat('d F Y') }}</div><h1>{{ $news->title }}</h1>@if($news->excerpt)<p class="article-lead">{{ $news->excerpt }}</p>@endif@if($news->image)<img class="article-image" src="{{ asset('storage/'.$news->image) }}" alt="{{ $news->title }}">@endif<div class="article-content">{!! nl2br(e($news->content)) !!}</div><div class="article-bottom"><a href="{{ route('news.index') }}" class="inline-link">← Berita lainnya</a></div></article>@endsection
