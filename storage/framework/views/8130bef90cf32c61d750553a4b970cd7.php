@@ -119,4 +119,4 @@
         </div>
     </nav>
 <?php endif; ?>
-<?php /**PATH C:\Users\ali\Downloads\website-desa-anjun\website-desa-anjun\vendor\laravel\framework\src\Illuminate\Pagination\resources\views/tailwind.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\website-desa-anjun\vendor\laravel\framework\src\Illuminate\Pagination\resources\views/tailwind.blade.php ENDPATH**/ ?>

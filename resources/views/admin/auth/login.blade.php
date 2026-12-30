@@ -1,1 +1,52 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Masuk Admin · Desa Anjun</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{{ asset('css/app.css') }}"></head><body class="login-body"><div class="login-card"><a class="brand" href="{{ route('home') }}"><span class="brand-mark">A</span><span><strong>PEMERINTAH DESA ANJUN</strong><small>Panel Pengelola Website</small></span></a><div class="section-kicker">AREA ADMINISTRATOR</div><h1>Selamat datang.</h1><p>Masuk untuk mengelola informasi website Desa Anjun.</p>@if($errors->any())<div class="alert-error">{{ $errors->first() }}</div>@endif@if(session('error'))<div class="alert-error">{{ session('error') }}</div>@endif<form method="POST" action="{{ route('admin.login.store') }}">@csrf<label>Email<input type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="admin@anjun.desa.id"></label><label>Password<input type="password" name="password" required placeholder="Masukkan password"></label><label class="remember-label"><input type="checkbox" name="remember" value="1"> Ingat saya</label><button class="btn btn-primary" type="submit">Masuk Dashboard <span>↗</span></button></form><a class="login-back" href="{{ route('home') }}">← Kembali ke website</a></div></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Masuk Admin | Pemerintah Desa Anjun</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-purwakarta.png') }}?v=2">
+<link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-purwakarta.png') }}?v=2">
+<link rel="apple-touch-icon" href="{{ asset('images/logo-purwakarta.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <a class="brand" href="{{ route('home') }}">
+            <span class="brand-mark">A</span>
+            <span>
+                <strong>PEMERINTAH DESA ANJUN</strong>
+                <small>Panel Admin Desa</small>
+            </span>
+        </a>
+
+        <h1>Masuk Admin</h1>
+        <p>Masuk menggunakan akun pengelola website Pemerintah Desa Anjun.</p>
+
+        @if($errors->any())
+            <div class="alert-error">{{ $errors->first() }}</div>
+        @endif
+
+        <form method="POST" action="{{ route('admin.login.store') }}">
+            @csrf
+            <label>
+                Email
+                <input type="email" name="email" value="{{ old('email') }}" placeholder="admin@anjun.desa.id" required autofocus>
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" placeholder="Masukkan password" required>
+            </label>
+            <label class="remember-label">
+                <input type="checkbox" name="remember" value="1">
+                <span>Ingat saya</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Masuk</button>
+        </form>
+
+        <a class="login-back" href="{{ route('home') }}">← Kembali ke Beranda Desa</a>
+    </div>
+</body>
+</html>

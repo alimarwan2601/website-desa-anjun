@@ -32,4 +32,4 @@
         </div>
     </body>
 </html>
-<?php /**PATH C:\Users\ali\Downloads\website-desa-anjun\website-desa-anjun\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\views/minimal.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\laragon\www\website-desa-anjun\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\views/minimal.blade.php ENDPATH**/ ?>

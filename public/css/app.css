@@ -6,3 +6,124 @@
 .governance-section{padding-top:25px}.governance-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.governance-card{background:#fff;border:1px solid var(--line);padding:28px}.governance-card p{font-size:13px;color:var(--muted);line-height:1.85;white-space:pre-line}.governance-card .muted-location{display:block;margin-top:15px}@media(max-width:800px){.governance-grid{grid-template-columns:1fr}}
 
 .map-illustration{width:205px;height:130px;right:15px;top:15px;overflow:hidden;background:#edf2eb}.map-illustration img{width:100%;height:100%;object-fit:cover;opacity:.85}.map-ring,.map-pin,.map-label{display:none}
+
+/* === TAMBAHAN: Visi-Misi, 5 Statistik, Geografis, Demografi, Riwayat Kades & Detail Potensi === */
+.welcome-body{line-height:1.75}
+.mission-box{margin-top:44px;padding:30px 32px;background:#fff;border:1px solid var(--line)}
+.mission-list{margin:0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;font-size:13px;color:#4a554c;line-height:1.65}
+.mission-list li::marker{color:var(--green);font-weight:700}
+
+.stats-five{grid-template-columns:repeat(5,1fr)}
+.inline-link-group{display:flex;flex-wrap:wrap;gap:18px;margin-top:8px}
+
+.geo-section{padding-top:25px}
+.geo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.geo-map-card{background:#fff;border:1px solid var(--line);overflow:hidden}
+.geo-map-card img{width:100%;height:390px;object-fit:cover}
+.geo-map-caption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 18px;background:#f4f7f2;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.geo-details{display:flex;flex-direction:column;gap:18px}
+.geo-card{background:#fff;border:1px solid var(--line);padding:24px 26px}
+.geo-dl{display:grid;grid-template-columns:78px 1fr;gap:10px 14px;margin:14px 0 0;font-size:13px}
+.geo-dl dt{color:var(--muted);font-weight:600}
+.geo-dl dd{margin:0;color:var(--ink);font-weight:500}
+.geo-list{margin:14px 0 0;padding-left:18px;font-size:13px;color:#4a554c;display:flex;flex-direction:column;gap:8px}
+
+.demo-section{padding-top:25px}
+.demo-panel{background:#fff;border:1px solid var(--line);padding:10px 22px}
+.demo-table th,.demo-table td{font-size:12px;padding:11px 10px}
+.demo-table tfoot th{background:#f4f7f2;color:var(--green);border-top:2px solid #cfd9cd;border-bottom:0}
+.bar-cell{display:flex;align-items:center;gap:10px;min-width:150px}
+.bar-track{flex:1;height:7px;background:#edf2eb;border-radius:99px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:var(--green2);border-radius:99px}
+.bar-pct{font-size:11px;color:var(--muted);min-width:38px;text-align:right}
+
+.kades-accordion{margin-top:20px;background:#fff;border:1px solid var(--line)}
+.kades-accordion summary{padding:20px 26px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.kades-accordion summary::-webkit-details-marker{display:none}
+.kades-accordion summary strong{display:block;font:700 16px var(--display);color:var(--ink)}
+.kades-accordion summary small{color:var(--muted);font-size:11px}
+.accordion-icon{width:30px;height:30px;border-radius:50%;border:1px solid #cbd7cb;display:grid;place-items:center;color:var(--green);font-weight:700;flex-shrink:0;transition:.2s}
+.kades-accordion[open] .accordion-icon{transform:rotate(45deg);background:var(--green);color:#fff;border-color:var(--green)}
+.kades-table-wrap{padding:0 26px 20px;border-top:1px solid var(--line)}
+
+.potential-link-img{display:block}
+.potential-card h3 a:hover{color:var(--green2)}
+.potential-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.potential-footer .inline-link{margin-top:0}
+.potential-detail-meta{font-size:13px;color:var(--muted);margin:14px 0 0}
+.potential-related{padding-top:10px}
+
+@media(max-width:900px){
+  .stats-five{grid-template-columns:repeat(2,1fr)}
+  .geo-grid{grid-template-columns:1fr}
+  .geo-map-card img{height:270px}
+  .mission-list{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  .mobile-nav{grid-template-columns:repeat(4,1fr)}
+}
+
+
+/* === TAMBAHAN: Leaflet Map & Slider SOTK === */
+.site-header,.mobile-nav{z-index:1050}
+.geo-map-card{position:relative;z-index:1}
+.leaflet-box{width:100%;height:400px;background:#e9eee7}
+.map-img-link{color:var(--green);font-weight:700}
+.map-img-link:hover{text-decoration:underline}
+
+.sotk-heading{align-items:flex-end}
+.sotk-controls{display:flex;gap:10px}
+.sotk-btn{width:42px;height:42px;border-radius:50%;border:1px solid #cbd7cb;background:#fff;color:var(--green);font-size:16px;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.sotk-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}
+
+.sotk-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none}
+.sotk-track::-webkit-scrollbar{display:none}
+.sotk-card{flex:0 0 235px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s}
+.sotk-card:hover{transform:translateY(-3px);border-color:#b8cab8}
+.sotk-photo{height:270px;background:#eef3ec;overflow:hidden;position:relative}
+.sotk-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.sotk-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,#edf3eb,#d5e2d3);color:var(--green)}
+.sotk-placeholder span{width:68px;height:68px;border-radius:50%;background:#fff;border:1px solid #c3d3c2;display:grid;place-items:center;font:800 22px var(--display);color:var(--green)}
+.sotk-placeholder small{font-size:10px;color:#687868;letter-spacing:.04em}
+.sotk-info{padding:16px 18px;text-align:center;border-top:3px solid var(--green)}
+.sotk-info h3{font:700 15px var(--display);margin:0 0 4px;color:var(--ink)}
+.sotk-info span{display:block;font-size:11px;font-weight:600;color:var(--green2);text-transform:uppercase;letter-spacing:.06em}
+.sotk-hint{font-size:11px;color:var(--muted);margin:10px 0 0}
+
+@media(max-width:800px){
+  .leaflet-box{height:300px}
+  .sotk-card{flex:0 0 205px}
+  .sotk-photo{height:235px}
+}
+
+/* === TAMBAHAN: Peta Full-Width & Kontrol Melayang ala DIGIDES === */
+.geo-map-wide{position:relative;margin-bottom:20px}
+.leaflet-wide{height:470px}
+.geo-info-row{display:grid;grid-template-columns:1fr 1.35fr;gap:20px}
+
+.map-toolbar{position:absolute;top:14px;left:14px;z-index:800;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 76px)}
+.map-search-box{position:relative;display:flex;align-items:center}
+.map-search-box input{width:220px;padding:9px 34px 9px 14px;background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:6px;font:500 13px var(--body);color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.14);outline:none}
+.map-search-box input:focus{border-color:var(--green)}
+.map-search-icon{position:absolute;right:11px;color:var(--muted);font-size:15px;pointer-events:none}
+.map-filter-select{padding:9px 14px;background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:6px;font:500 13px var(--body);color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.14);cursor:pointer;outline:none}
+
+.map-bottom-controls{position:absolute;bottom:54px;left:14px;z-index:800;display:flex;align-items:center;gap:8px}
+.map-pill-btn,.map-icon-btn{background:#fff;border:1px solid rgba(0,0,0,.16);border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.16);cursor:pointer;color:var(--ink);transition:.15s}
+.map-pill-btn{padding:8px 14px;font:700 12px var(--body)}
+.map-icon-btn{width:34px;height:34px;font-size:17px;display:grid;place-items:center}
+.map-pill-btn:hover,.map-icon-btn:hover{background:#f3f6f2;color:var(--green)}
+
+.map-village-label{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important;font:700 13px var(--display)!important;text-shadow:0 1px 6px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.95);letter-spacing:.02em}
+.map-village-label::before{display:none!important}
+
+@media(max-width:850px){
+  .leaflet-wide{height:360px}
+  .geo-info-row{grid-template-columns:1fr}
+  .map-search-box input{width:165px}
+}
+
+.leaflet-box{position:relative;overflow:hidden}
+.leaflet-container img{max-width:none!important}
+
+.brand-logo{width:40px;height:40px;object-fit:contain;flex-shrink:0}

@@ -1,12 +1,687 @@
 @extends('layouts.app')
 @section('title', 'Beranda')
 @section('content')
-<section class="hero"><div class="hero-shade"></div><div class="hero-content"><p class="eyebrow light">KABUPATEN PURWAKARTA · JAWA BARAT</p><h1>Wilujeng Sumping<br>di Desa Anjun.</h1><p class="hero-copy">Mengenal desa, menjaga potensi, dan membangun informasi yang terbuka untuk masyarakat.</p><div class="hero-actions"><a class="btn btn-light" href="#profil">Jelajahi Desa <span>↓</span></a><a class="hero-text-link" href="{{ route('news.index') }}">Informasi terbaru <span>↗</span></a></div></div><div class="hero-caption"><span class="caption-line"></span><span>DESA ANJUN · KECAMATAN PLERED</span></div></section>
-<section class="welcome section-wrap" id="profil"><div class="section-kicker">SAMBUTAN KEPALA DESA</div><div class="welcome-grid"><div><h2>{{ $profile->welcome_title ?? 'Selamat datang di Website Resmi Desa Anjun' }}</h2><p class="lead">{{ $profile->welcome_text ?? 'Website ini menjadi sarana informasi dan komunikasi bagi masyarakat Desa Anjun.' }}</p><p class="signature">{{ $profile->head_name ?? 'Kepala Desa Anjun' }}<small>Kepala Desa Anjun</small></p></div><div class="welcome-note"><span class="quote-mark">“</span><p>Gotong royong membangun desa yang jujur, adil, makmur, sejahtera menuju perubahan dan kemandirian.</p><span class="note-rule"></span><small>VISI DESA ANJUN</small></div></div></section>
-<section class="stats-band"><div class="stats-inner"><div><span class="stat-number">{{ number_format($profile->population_total ?? 4816, 0, ',', '.') }}</span><span class="stat-label">Jumlah penduduk <small>Data profil desa 2025*</small></span></div><div><span class="stat-number">{{ number_format($profile->area_hectares ?? 97, 0, ',', '.') }} <i>Ha</i></span><span class="stat-label">Luas wilayah</span></div><div><span class="stat-number">2</span><span class="stat-label">Dusun <small>Dusun I dan Dusun II</small></span></div><div><span class="stat-number">{{ number_format($profile->population_male ?? 2451, 0, ',', '.') }}</span><span class="stat-label">Penduduk laki-laki</span></div></div></section>
-<section class="section-wrap village-info"><div class="section-heading"><div><div class="section-kicker">MENGENAL DESA KAMI</div><h2>Desa dengan cerita<br>dan potensi.</h2></div><p>Kenali sejarah, wilayah, dan kehidupan masyarakat Desa Anjun melalui informasi berikut.</p></div><div class="info-grid"><article class="info-panel"><span class="panel-index">01 / SEJARAH</span><h3>Berawal dari tradisi tanah liat.</h3><p>{{ \Illuminate\Support\Str::limit($profile->history ?? 'Desa Anjun memiliki sejarah dan tradisi kerajinan tanah liat.', 260) }}</p><a href="#sejarah" class="inline-link">Baca sejarah desa <span>↗</span></a></article><article class="info-panel map-panel" id="wilayah"><span class="panel-index">02 / WILAYAH</span><div class="map-illustration"><img src="{{ asset('images/peta-wilayah-anjun.png') }}" alt="Peta wilayah administratif Desa Anjun"></div><h3>Kenali wilayah Anjun.</h3><p>Desa Anjun memiliki dua wilayah kedusunan dengan luas administrasi sekitar 97 hektare.</p><a href="#wilayah" class="inline-link">Informasi wilayah <span>↗</span></a></article></div></section>
-<section class="section-wrap governance-section" id="sejarah"><div class="section-heading"><div><div class="section-kicker">PEMERINTAHAN DESA</div><h2>Profil dan struktur<br>pemerintahan.</h2></div><p>Informasi pemerintahan dan sejarah Desa Anjun. Data struktur jabatan perlu diperbarui sesuai dokumen resmi terbaru.</p></div><div class="governance-grid"><div class="governance-card"><span class="panel-index">SEJARAH DESA</span><p>{{ $profile->history ?? 'Informasi sejarah Desa Anjun.' }}</p></div><div class="governance-card"><span class="panel-index">SOTK DESA ANJUN</span><p>{{ $profile->sotk_text ?? 'Struktur Organisasi dan Tata Kerja akan ditampilkan setelah data resmi diperoleh dari pemerintah desa.' }}</p><span class="muted-location">Dokumen SOTK terbaru perlu dikonfirmasi oleh operator desa.</span></div></div></section>
-<section class="section-wrap potential-section"><div class="section-heading"><div><div class="section-kicker">POTENSI DESA</div><h2>Hal yang menjadi<br>kebanggaan Anjun.</h2></div><p>Potensi lokal yang layak dikenal lebih luas. Informasi destinasi dan kegiatan akan diperbarui bersama pemerintah desa.</p></div><div class="potential-grid">@forelse($potentials as $item)<article class="potential-card"><div class="potential-image">@if($item->image)<img src="{{ asset('storage/'.$item->image) }}" alt="{{ $item->title }}">@else<div class="image-placeholder"><span>{{ strtoupper(substr($item->title,0,1)) }}</span></div>@endif<span class="image-tag">{{ $item->category }}</span></div><div class="potential-body"><h3>{{ $item->title }}</h3><p>{{ $item->summary }}</p><span class="muted-location">{{ $item->location }}</span></div></article>@empty<p>Informasi potensi desa sedang disiapkan.</p>@endforelse</div></section>
-<section class="section-wrap news-section"><div class="section-heading"><div><div class="section-kicker">KABAR DESA</div><h2>Berita dan kegiatan.</h2></div><a class="inline-link" href="{{ route('news.index') }}">Lihat semua berita <span>↗</span></a></div><div class="news-grid">@forelse($news as $item)<article class="news-card"><a href="{{ route('news.show', $item) }}" class="news-thumb">@if($item->image)<img src="{{ asset('storage/'.$item->image) }}" alt="{{ $item->title }}">@else<div class="image-placeholder"><span>ANJUN</span></div>@endif</a><div class="news-meta">{{ optional($item->published_at)->translatedFormat('d F Y') }}</div><h3><a href="{{ route('news.show', $item) }}">{{ $item->title }}</a></h3><p>{{ $item->excerpt }}</p><a href="{{ route('news.show', $item) }}" class="inline-link">Baca selengkapnya <span>↗</span></a></article>@empty<div class="empty-state">Belum ada berita yang dipublikasikan.</div>@endforelse</div></section>
-<section class="callout"><div><div class="section-kicker light">RUANG ASPIRASI WARGA</div><h2>Ada yang ingin<br>disampaikan?</h2><p>Sampaikan masukan atau laporan melalui kanal pengaduan resmi desa.</p></div><a href="{{ route('complaints.create') }}" class="btn btn-light">Sampaikan Pengaduan <span>↗</span></a></section>
+@php
+    $missions = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $profile->mission ?? ''))));
+
+    $demografi2025 = [
+        ['age' => '0–4 tahun',   'm' => 61,  'f' => 48,  't' => 109, 'pct' => 2.3],
+        ['age' => '5–9 tahun',   'm' => 189, 'f' => 213, 't' => 402, 'pct' => 8.3],
+        ['age' => '10–14 tahun', 'm' => 232, 'f' => 209, 't' => 441, 'pct' => 9.2],
+        ['age' => '15–19 tahun', 'm' => 241, 'f' => 199, 't' => 440, 'pct' => 9.1],
+        ['age' => '20–24 tahun', 'm' => 224, 'f' => 200, 't' => 424, 'pct' => 8.8],
+        ['age' => '25–29 tahun', 'm' => 187, 'f' => 178, 't' => 365, 'pct' => 7.6],
+        ['age' => '30–34 tahun', 'm' => 195, 'f' => 188, 't' => 383, 'pct' => 8.0],
+        ['age' => '35–39 tahun', 'm' => 174, 'f' => 180, 't' => 354, 'pct' => 7.4],
+        ['age' => '40–44 tahun', 'm' => 228, 'f' => 205, 't' => 433, 'pct' => 9.0],
+        ['age' => '45–49 tahun', 'm' => 171, 'f' => 176, 't' => 347, 'pct' => 7.2],
+        ['age' => '50–54 tahun', 'm' => 164, 'f' => 147, 't' => 311, 'pct' => 6.5],
+        ['age' => '55–59 tahun', 'm' => 142, 'f' => 144, 't' => 286, 'pct' => 5.9],
+        ['age' => '60–64 tahun', 'm' => 101, 'f' => 96,  't' => 197, 'pct' => 4.1],
+        ['age' => '65–69 tahun', 'm' => 64,  'f' => 77,  't' => 141, 'pct' => 2.9],
+        ['age' => '70–74 tahun', 'm' => 46,  'f' => 52,  't' => 98,  'pct' => 2.0],
+        ['age' => '>75 tahun',   'm' => 32,  'f' => 53,  't' => 85,  'pct' => 1.8],
+    ];
+
+    $riwayatKades = [
+        ['no' => 1,  'nama' => 'Bariji',              'tahun' => '1977',          'ket' => 'Kades Definitif'],
+        ['no' => 2,  'nama' => 'Iya Komara',          'tahun' => '1978',          'ket' => 'PJS'],
+        ['no' => 3,  'nama' => 'Tatang Sumaryana',    'tahun' => '1979 – 1987',   'ket' => 'Kades Definitif'],
+        ['no' => 4,  'nama' => 'Drs. Aceng Suwarsa',  'tahun' => '1988',          'ket' => 'PJS'],
+        ['no' => 5,  'nama' => 'Tatang Sumaryana',    'tahun' => '1989 – 1997',   'ket' => 'Kades Definitif'],
+        ['no' => 6,  'nama' => 'Cecep Suhendar',      'tahun' => '1998',          'ket' => 'PJS'],
+        ['no' => 7,  'nama' => 'Uci Sanusi',          'tahun' => '1999 – 2008',   'ket' => 'Kades Definitif'],
+        ['no' => 8,  'nama' => 'Hasan',               'tahun' => '2009 – 2012',   'ket' => 'Kades Definitif'],
+        ['no' => 9,  'nama' => 'Feri Ainul Husni',    'tahun' => '2012 – 2013',   'ket' => 'PAW'],
+        ['no' => 10, 'nama' => 'Uci Sanusi',          'tahun' => '2013',          'ket' => 'PJS'],
+        ['no' => 11, 'nama' => 'Adhi Prasetyo',       'tahun' => '2013 – 2019',   'ket' => 'Kades Definitif'],
+        ['no' => 12, 'nama' => 'H. Sepa, M.Si',       'tahun' => '2019 – 2021',   'ket' => 'PJS'],
+        ['no' => 13, 'nama' => 'Ujang Saipudin',      'tahun' => '2021',          'ket' => 'PJS'],
+        ['no' => 14, 'nama' => 'Engkos Kosasih, S.IP','tahun' => '2021 – Sekarang','ket' => 'Kades Definitif'],
+    ];
+@endphp
+
+<section class="hero">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+        <p class="eyebrow light">KABUPATEN PURWAKARTA · JAWA BARAT</p>
+        <h1>Wilujeng Sumping<br>ti Desa Anjun.</h1>
+        <p class="hero-copy">Mengenal desa, menjaga potensi, dan membangun informasi yang terbuka untuk masyarakat.</p>
+        <div class="hero-actions">
+            <a class="btn btn-light" href="#profil">Jelajahi Desa <span>↓</span></a>
+            <a class="hero-text-link" href="{{ route('news.index') }}">Informasi terbaru <span>↗</span></a>
+        </div>
+    </div>
+    <div class="hero-caption">
+        <span class="caption-line"></span>
+        <span>DESA ANJUN · KECAMATAN PLERED</span>
+    </div>
+</section>
+
+<section class="welcome section-wrap" id="profil">
+    <div class="section-kicker">SAMBUTAN KEPALA DESA</div>
+    <div class="welcome-grid">
+        <div>
+            <h2>{{ $profile->welcome_title ?? 'Selamat datang di Website Resmi Desa Anjun' }}</h2>
+            <div class="lead welcome-body">{!! nl2br(e($profile->welcome_text ?? 'Website ini menjadi sarana informasi dan komunikasi bagi masyarakat Desa Anjun.')) !!}</div>
+            <p class="signature">
+                {{ $profile->head_name ?? 'Engkos Kosasih, S.IP' }}
+                <small>Kepala Desa Anjun (Periode 2021 – Sekarang)</small>
+            </p>
+        </div>
+        <div class="welcome-note">
+            <span class="quote-mark">“</span>
+            <p>{{ $profile->vision ?? 'Gotong Royong Membangun Desa Yang Jujur, Adil, Makmur Sejahtera Menuju Perubahan Dan Kemandirian.' }}</p>
+            <span class="note-rule"></span>
+            <small>VISI DESA ANJUN</small>
+        </div>
+    </div>
+
+    @if(count($missions))
+    <div class="mission-box">
+        <div class="section-kicker">MISI DESA ANJUN</div>
+        <ol class="mission-list">
+            @foreach($missions as $misi)
+                <li>{{ $misi }}</li>
+            @endforeach
+        </ol>
+    </div>
+    @endif
+</section>
+
+<section class="stats-band">
+    <div class="stats-inner stats-five">
+        <div>
+            <span class="stat-number">{{ number_format($profile->population_total ?? 4816, 0, ',', '.') }}</span>
+            <span class="stat-label">Jumlah penduduk <small>Profil Desa 2025</small></span>
+        </div>
+        <div>
+            <span class="stat-number">{{ number_format($profile->population_male ?? 2451, 0, ',', '.') }}</span>
+            <span class="stat-label">Laki-laki <small>50,9% penduduk</small></span>
+        </div>
+        <div>
+            <span class="stat-number">{{ number_format($profile->population_female ?? 2365, 0, ',', '.') }}</span>
+            <span class="stat-label">Perempuan <small>49,1% penduduk</small></span>
+        </div>
+        <div>
+            <span class="stat-number">{{ number_format($profile->area_hectares ?? 97, 0, ',', '.') }} <i>Ha</i></span>
+            <span class="stat-label">Luas wilayah <small>0,97 km²</small></span>
+        </div>
+        <div>
+            <span class="stat-number">2</span>
+            <span class="stat-label">Dusun <small>4 RW · 20 RT</small></span>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap village-info">
+    <div class="section-heading">
+        <div>
+            <div class="section-kicker">MENGENAL DESA KAMI</div>
+            <h2>Desa dengan cerita<br>dan potensi.</h2>
+        </div>
+        <p>Kenali sejarah, kondisi geografis, serta komposisi demografi masyarakat Desa Anjun secara transparan.</p>
+    </div>
+    <div class="info-grid">
+        <article class="info-panel">
+            <span class="panel-index">01 / SEJARAH</span>
+            <h3>Berawal dari tradisi tanah liat.</h3>
+            <p>{{ \Illuminate\Support\Str::limit($profile->history ?? 'Desa Anjun memiliki sejarah dan tradisi kerajinan tanah liat.', 260) }}</p>
+            <a href="#sejarah" class="inline-link">Baca sejarah & riwayat Kades <span>↗</span></a>
+        </article>
+        <article class="info-panel">
+            <span class="panel-index">02 / WILAYAH & DEMOGRAFI</span>
+            <h3>Kenali geografis & penduduk Anjun.</h3>
+            <p>Berada di jalur strategis Plered–Sukatani dengan luas 97 Ha, 2 kedusunan (4 RW & 20 RT), serta populasi 4.816 jiwa berdasarkan data 2025.</p>
+            <div class="inline-link-group">
+                <a href="#geografis" class="inline-link">Peta & batas wilayah <span>↗</span></a>
+                <a href="#demografi" class="inline-link">Data demografi 2025 <span>↗</span></a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section-wrap geo-section" id="geografis">
+    <div class="section-heading">
+        <div>
+            <div class="section-kicker">KONDISI GEOGRAFIS &amp; WILAYAH</div>
+            <h2>Peta interaktif dan batas<br>administratif desa.</h2>
+        </div>
+        <p>Menampilkan peta wilayah dan titik lokasi penting (Interest Point) Desa Anjun berdasarkan Perda Kab. Purwakarta No. 76.A Tahun 2023.</p>
+    </div>
+
+    <div class="geo-map-card geo-map-wide">
+        <div class="map-toolbar">
+            <div class="map-search-box">
+                <input type="text" id="map-search" placeholder="Telusuri Peta..." autocomplete="off">
+                <span class="map-search-icon">⌕</span>
+            </div>
+            <select id="map-filter" class="map-filter-select" aria-label="Filter kategori lokasi">
+                <option value="all">Lihat Semua</option>
+                <option value="Pemerintahan">Pemerintahan</option>
+                <option value="Potensi Ekonomi">Potensi Ekonomi</option>
+                <option value="Wilayah Administratif">Wilayah Administratif</option>
+            </select>
+        </div>
+
+        <div id="anjun-map" class="leaflet-box leaflet-wide"></div>
+
+        <div class="map-bottom-controls">
+            <button type="button" id="map-toggle-layer" class="map-pill-btn">Peta Jalan</button>
+            <button type="button" id="map-recenter" class="map-icon-btn" title="Kembali ke tengah Desa Anjun">⌖</button>
+        </div>
+
+        <div class="geo-map-caption">
+            <span>Peta Interaktif Desa Anjun · Klik pin untuk informasi lokasi</span>
+            <a href="{{ asset('images/peta-wilayah-anjun.png') }}" target="_blank" class="map-img-link">Lihat Peta Batas Resmi ↗</a>
+        </div>
+    </div>
+
+    <div class="geo-info-row">
+        <div class="geo-card">
+            <span class="panel-index">BATAS WILAYAH</span>
+            <dl class="geo-dl">
+                <dt>Utara</dt><dd>Desa Liunggunung</dd>
+                <dt>Timur</dt><dd>Desa Cianting &amp; Desa Cianting Utara</dd>
+                <dt>Selatan</dt><dd>Desa Babakansari &amp; Desa Plered</dd>
+                <dt>Barat</dt><dd>Desa Liunggunung &amp; Desa Linggarsari</dd>
+            </dl>
+        </div>
+
+        <div class="geo-card">
+            <span class="panel-index">PEMBAGIAN WILAYAH &amp; AKSES</span>
+            <ul class="geo-list">
+                <li><strong>Dusun I:</strong> 48,8 Ha (2 RW &amp; 10 RT)</li>
+                <li><strong>Dusun II:</strong> 48,2 Ha (2 RW &amp; 10 RT)</li>
+                <li><strong>Jarak ke Kec. Plered:</strong> 0,40 km (sebelah Timur kantor kecamatan)</li>
+                <li><strong>Jarak ke Kab. Purwakarta:</strong> 12 km (sebelah Selatan ibu kota kabupaten)</li>
+                <li><strong>Topografi:</strong> Perbukitan (±290 mdpl), kemiringan 0–8% (42 Ha), 8–15% (25 Ha), 15–25% (15 Ha), 25–40% (10 Ha), &gt;40% (5 Ha)</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrap demo-section" id="demografi">
+    <div class="section-heading">
+        <div>
+            <div class="section-kicker">DEMOGRAFI PENDUDUK 2025</div>
+            <h2>Sebaran penduduk<br>berdasarkan usia.</h2>
+        </div>
+        <p>Total 4.816 jiwa terdiri dari 2.451 laki-laki dan 2.365 perempuan sesuai data Profil Desa Anjun tahun 2025.</p>
+    </div>
+
+    <div class="demo-panel">
+        <div class="table-wrap">
+            <table class="demo-table">
+                <thead>
+                    <tr>
+                        <th>Kelompok Umur</th>
+                        <th>Laki-laki</th>
+                        <th>Perempuan</th>
+                        <th>Jumlah</th>
+                        <th>Proporsi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($demografi2025 as $row)
+                        <tr>
+                            <td><strong>{{ $row['age'] }}</strong></td>
+                            <td>{{ number_format($row['m'], 0, ',', '.') }}</td>
+                            <td>{{ number_format($row['f'], 0, ',', '.') }}</td>
+                            <td><strong>{{ number_format($row['t'], 0, ',', '.') }}</strong></td>
+                            <td class="bar-cell">
+                                <div class="bar-track">
+                                    <span class="bar-fill" style="width: {{ min($row['pct'] * 10, 100) }}%"></span>
+                                </div>
+                                <span class="bar-pct">{{ number_format($row['pct'], 1, ',', '.') }}%</span>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>Total Keseluruhan</th>
+                        <th>2.451 Jiwa</th>
+                        <th>2.365 Jiwa</th>
+                        <th>4.816 Jiwa</th>
+                        <th>100%</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</section>
+
+@php
+    $perangkatDesa = [
+        [
+            'nama' => $profile->head_name ?? 'Engkos Kosasih, S.IP',
+            'jabatan' => 'Kepala Desa',
+            'foto' => 'images/sotk/kades.jpg',
+            'inisial' => 'EK',
+        ],
+        [
+            'nama' => 'Belum Diisi',
+            'jabatan' => 'Sekretaris Desa',
+            'foto' => 'images/sotk/sekdes.jpg',
+            'inisial' => 'SD',
+        ],
+        [
+            'nama' => 'Belum Diisi',
+            'jabatan' => 'Kasi Pemerintahan',
+            'foto' => 'images/sotk/kasi-pemerintahan.jpg',
+            'inisial' => 'KP',
+        ],
+        [
+            'nama' => 'Belum Diisi',
+            'jabatan' => 'Kasi Kesejahteraan',
+            'foto' => 'images/sotk/kasi-kesejahteraan.jpg',
+            'inisial' => 'KK',
+        ],
+        [
+            'nama' => 'Belum Diisi',
+            'jabatan' => 'Kasi Pelayanan',
+            'foto' => 'images/sotk/kasi-pelayanan.jpg',
+            'inisial' => 'PL',
+        ],
+        [
+            'nama' => 'Belum Diisi',
+            'jabatan' => 'Kaur Keuangan',
+            'foto' => 'images/sotk/kaur-keuangan.jpg',
+            'inisial' => 'KU',
+        ],
+        [
+            'nama' => 'Belum Diisi',
+            'jabatan' => 'Kaur TU & Umum',
+            'foto' => 'images/sotk/kaur-umum.jpg',
+            'inisial' => 'TU',
+        ],
+        [
+            'nama' => 'Belum Diisi',
+            'jabatan' => 'Kepala Dusun I',
+            'foto' => 'images/sotk/kadus-1.jpg',
+            'inisial' => 'D1',
+        ],
+        [
+            'nama' => 'Belum Diisi',
+            'jabatan' => 'Kepala Dusun II',
+            'foto' => 'images/sotk/kadus-2.jpg',
+            'inisial' => 'D2',
+        ],
+    ];
+@endphp
+
+<section class="section-wrap governance-section" id="sotk">
+    <div class="section-heading sotk-heading">
+        <div>
+            <div class="section-kicker">SOTK PEMERINTAH DESA</div>
+            <h2>Struktur organisasi &amp;<br>perangkat desa.</h2>
+        </div>
+        <div class="sotk-controls">
+            <button type="button" class="sotk-btn" id="sotk-prev" aria-label="Geser kiri">←</button>
+            <button type="button" class="sotk-btn" id="sotk-next" aria-label="Geser kanan">→</button>
+        </div>
+    </div>
+
+    <div class="sotk-track" id="sotk-track">
+        @foreach($perangkatDesa as $aparat)
+            <article class="sotk-card">
+                <div class="sotk-photo">
+                    @if(!empty($aparat['foto']) && file_exists(public_path($aparat['foto'])))
+                        <img src="{{ asset($aparat['foto']) }}" alt="{{ $aparat['nama'] }} - {{ $aparat['jabatan'] }}">
+                    @else
+                        <div class="sotk-placeholder">
+                            <span>{{ $aparat['inisial'] }}</span>
+                            <small>Foto belum tersedia</small>
+                        </div>
+                    @endif
+                </div>
+                <div class="sotk-info">
+                    <h3>{{ $aparat['nama'] }}</h3>
+                    <span>{{ $aparat['jabatan'] }}</span>
+                </div>
+            </article>
+        @endforeach
+    </div>
+    <p class="sotk-hint">Geser ke samping untuk melihat seluruh perangkat desa. {{ $profile->sotk_text }}</p>
+</section>
+
+<section class="section-wrap governance-section" id="sejarah">
+    <div class="section-heading">
+        <div>
+            <div class="section-kicker">SEJARAH DESA</div>
+            <h2>Asal-usul dan riwayat<br>kepemimpinan desa.</h2>
+        </div>
+        <p>Berawal dari tradisi Panjunan hingga resmi mekar menjadi Desa Anjun pada tahun 1977.</p>
+    </div>
+
+    <div class="governance-card">
+        <span class="panel-index">LEGENDA &amp; PEMEKARAN DESA ANJUN</span>
+        <p>{{ $profile->history ?? 'Informasi sejarah Desa Anjun.' }}</p>
+    </div>
+
+    <details class="kades-accordion">
+        <summary>
+            <span><strong>Urutan Pejabat Kepala Desa Anjun (1977 – Sekarang)</strong> <small>14 Periode Kepemimpinan</small></span>
+            <span class="accordion-icon">+</span>
+        </summary>
+        <div class="table-wrap kades-table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Pejabat</th>
+                        <th>Masa Jabatan</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($riwayatKades as $k)
+                        <tr>
+                            <td>{{ $k['no'] }}</td>
+                            <td><strong>{{ $k['nama'] }}</strong></td>
+                            <td>{{ $k['tahun'] }}</td>
+                            <td><span class="status {{ $k['tahun'] === '2021 – Sekarang' ? 'status-selesai' : '' }}">{{ $k['ket'] }}</span></td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </details>
+</section>
+
+<section class="section-wrap potential-section">
+    <div class="section-heading">
+        <div>
+            <div class="section-kicker">POTENSI DESA</div>
+            <h2>Hal yang menjadi<br>kebanggaan Anjun.</h2>
+        </div>
+        <a class="inline-link" href="{{ route('potentials.index') }}">Lihat semua potensi <span>↗</span></a>
+    </div>
+    <div class="potential-grid">
+        @forelse($potentials as $item)
+            <article class="potential-card">
+                <a href="{{ route('potentials.show', $item->slug) }}" class="potential-image potential-link-img">
+                    @if($item->image)
+                        <img src="{{ asset('storage/'.$item->image) }}" alt="{{ $item->title }}">
+                    @else
+                        <div class="image-placeholder"><span>{{ strtoupper(substr($item->title, 0, 1)) }}</span></div>
+                    @endif
+                    <span class="image-tag">{{ $item->category }}</span>
+                </a>
+                <div class="potential-body">
+                    <h3><a href="{{ route('potentials.show', $item->slug) }}">{{ $item->title }}</a></h3>
+                    <p>{{ $item->summary }}</p>
+                    <div class="potential-footer">
+                        <span class="muted-location">{{ $item->location }}</span>
+                        <a href="{{ route('potentials.show', $item->slug) }}" class="inline-link">Detail <span>↗</span></a>
+                    </div>
+                </div>
+            </article>
+        @empty
+            <p>Informasi potensi desa sedang disiapkan.</p>
+        @endforelse
+    </div>
+</section>
+
+<section class="section-wrap news-section">
+    <div class="section-heading">
+        <div>
+            <div class="section-kicker">KABAR DESA</div>
+            <h2>Berita dan kegiatan.</h2>
+        </div>
+        <a class="inline-link" href="{{ route('news.index') }}">Lihat semua berita <span>↗</span></a>
+    </div>
+    <div class="news-grid">
+        @forelse($news as $item)
+            <article class="news-card">
+                <a href="{{ route('news.show', $item) }}" class="news-thumb">
+                    @if($item->image)
+                        <img src="{{ asset('storage/'.$item->image) }}" alt="{{ $item->title }}">
+                    @else
+                        <div class="image-placeholder"><span>ANJUN</span></div>
+                    @endif
+                </a>
+                <div class="news-meta">{{ optional($item->published_at)->translatedFormat('d F Y') }}</div>
+                <h3><a href="{{ route('news.show', $item) }}">{{ $item->title }}</a></h3>
+                <p>{{ $item->excerpt }}</p>
+                <a href="{{ route('news.show', $item) }}" class="inline-link">Baca selengkapnya <span>↗</span></a>
+            </article>
+        @empty
+            <div class="empty-state">Belum ada berita yang dipublikasikan.</div>
+        @endforelse
+    </div>
+</section>
+
+<section class="callout">
+    <div>
+        <div class="section-kicker light">RUANG ASPIRASI WARGA</div>
+        <h2>Ada yang ingin<br>disampaikan?</h2>
+        <p>Sampaikan masukan atau laporan melalui kanal pengaduan resmi desa.</p>
+    </div>
+    <a href="{{ route('complaints.create') }}" class="btn btn-light">Sampaikan Pengaduan <span>↗</span></a>
+</section>
 @endsection
+
+@push('scripts')
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const mapEl = document.getElementById('anjun-map');
+    if (mapEl && typeof L !== 'undefined') {
+        const centerAnjun = [-6.632222, 107.395833];
+
+        // Layer Satelit Hybrid (Citra Satelit + Label Nama Tempat)
+        const satelitFoto = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 19,
+            attribution: 'Citra &copy; Esri, Maxar'
+        });
+        const satelitLabel = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 19
+        });
+        const petaSatelitHybrid = L.layerGroup([satelitFoto, satelitLabel]);
+
+        const petaJalan = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+        });
+
+        const map = L.map('anjun-map', {
+            center: centerAnjun,
+            zoom: 15,
+            zoomControl: false,
+            scrollWheelZoom: false,
+            layers: [petaSatelitHybrid]
+        });
+
+        // Tombol Zoom pindah ke kanan atas ala DIGIDES
+        L.control.zoom({ position: 'topright' }).addTo(map);
+
+        // Gaya batas wilayah: garis putih bersih + arsiran hijau transparan
+        const gayaBatas = {
+            color: '#ffffff',
+            weight: 2.2,
+            opacity: 0.95,
+            fillColor: '#4caf50',
+            fillOpacity: 0.32
+        };
+
+        let activeBounds = null;
+
+        function pasangBatas(layer, labelPopup) {
+            layer.addTo(map);
+            layer.bindPopup(labelPopup);
+            layer.bindTooltip('Desa Anjun', {
+                permanent: true,
+                direction: 'center',
+                className: 'map-village-label'
+            });
+            layer.on('mouseover', function () {
+                this.setStyle({ fillOpacity: 0.45, weight: 3 });
+            });
+            layer.on('mouseout', function () {
+                this.setStyle({ fillOpacity: 0.32, weight: 2.2 });
+            });
+            if (typeof layer.getBounds === 'function' && layer.getBounds().isValid()) {
+                activeBounds = layer.getBounds();
+                map.fitBounds(activeBounds, { padding: [35, 35] });
+            }
+        }
+
+        function pasangBatasSementara() {
+            const koordinatSementara = [
+                [-6.6282, 107.3922],
+                [-6.6279, 107.3976],
+                [-6.6308, 107.3996],
+                [-6.6352, 107.3988],
+                [-6.6361, 107.3935],
+                [-6.6326, 107.3912]
+            ];
+            const batasSementara = L.polygon(koordinatSementara, gayaBatas);
+            pasangBatas(batasSementara, '<strong>Wilayah Desa Anjun</strong><br><small>Estimasi sementara — taruh file public/data/batas-anjun.geojson untuk batas presisi.</small>');
+        }
+
+        @if(file_exists(public_path('data/batas-anjun.geojson')))
+            fetch("{{ asset('data/batas-anjun.geojson') }}")
+                .then(function (res) { return res.json(); })
+                .then(function (geojsonData) {
+                    const batasResmi = L.geoJSON(geojsonData, { style: gayaBatas });
+                    if (batasResmi.getLayers().length > 0) {
+                        pasangBatas(batasResmi, '<strong>Wilayah Administratif Desa Anjun</strong><br>Luas ±97 Ha · Kec. Plered, Purwakarta');
+                    } else {
+                        pasangBatasSementara();
+                    }
+                })
+                .catch(function () {
+                    pasangBatasSementara();
+                });
+        @else
+            pasangBatasSementara();
+        @endif
+
+        // Data titik Interest Point (bisa ditambah lokasi lain: SDN, Masjid, Taman Pelangi, dll.)
+        const lokasiPenting = [
+            {
+                nama: 'Kantor Desa Anjun',
+                kategori: 'Pemerintahan',
+                coords: [-6.632222, 107.395833],
+                ket: 'Pusat pelayanan administrasi Pemerintah Desa Anjun, Kec. Plered.'
+            },
+            {
+                nama: 'Sentra Kerajinan Gerabah & Keramik',
+                kategori: 'Potensi Ekonomi',
+                coords: [-6.631100, 107.393600],
+                ket: 'Kawasan pengrajin tanah liat khas Desa Anjun (Panjunan).'
+            },
+            {
+                nama: 'Wilayah Kedusunan I',
+                kategori: 'Wilayah Administratif',
+                coords: [-6.629500, 107.394800],
+                ket: 'Luas 48,8 Ha · Terdiri dari 2 RW dan 10 RT.'
+            },
+            {
+                nama: 'Wilayah Kedusunan II',
+                kategori: 'Wilayah Administratif',
+                coords: [-6.633800, 107.397200],
+                ket: 'Luas 48,2 Ha · Terdiri dari 2 RW dan 10 RT.'
+            }
+        ];
+
+        const markerGroup = L.layerGroup().addTo(map);
+        const allMarkers = lokasiPenting.map(function (loc) {
+            const marker = L.marker(loc.coords).bindPopup(
+                '<div style="font-family:DM Sans,sans-serif;min-width:170px">' +
+                '<div style="font-size:10px;font-weight:700;color:#38634b;letter-spacing:.08em;text-transform:uppercase">' + loc.kategori + '</div>' +
+                '<strong style="font-size:14px;display:block;margin:2px 0 4px">' + loc.nama + '</strong>' +
+                '<span style="font-size:12px;color:#555">' + loc.ket + '</span>' +
+                '</div>'
+            );
+            marker.addTo(markerGroup);
+            return { data: loc, marker: marker };
+        });
+
+        // Fungsi Pencarian & Filter Kategori
+        const searchInput = document.getElementById('map-search');
+        const filterSelect = document.getElementById('map-filter');
+
+        function filterMarkers(autoZoom) {
+            const keyword = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            const kategori = filterSelect ? filterSelect.value : 'all';
+            const matched = [];
+
+            markerGroup.clearLayers();
+            allMarkers.forEach(function (item) {
+                const matchCat = kategori === 'all' || item.data.kategori === kategori;
+                const matchText = !keyword ||
+                    item.data.nama.toLowerCase().includes(keyword) ||
+                    item.data.ket.toLowerCase().includes(keyword);
+
+                if (matchCat && matchText) {
+                    item.marker.addTo(markerGroup);
+                    matched.push(item);
+                }
+            });
+
+            if (autoZoom && matched.length === 1) {
+                map.setView(matched[0].data.coords, 16);
+                matched[0].marker.openPopup();
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function () { filterMarkers(false); });
+            searchInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    filterMarkers(true);
+                }
+            });
+        }
+        if (filterSelect) {
+            filterSelect.addEventListener('change', function () { filterMarkers(true); });
+        }
+
+        // Tombol Ganti Satelit / Peta Jalan (kiri bawah)
+        const toggleLayerBtn = document.getElementById('map-toggle-layer');
+        let isSatellite = true;
+        if (toggleLayerBtn) {
+            toggleLayerBtn.addEventListener('click', function () {
+                if (isSatellite) {
+                    map.removeLayer(petaSatelitHybrid);
+                    petaJalan.addTo(map);
+                    toggleLayerBtn.textContent = 'Satelit';
+                } else {
+                    map.removeLayer(petaJalan);
+                    petaSatelitHybrid.addTo(map);
+                    toggleLayerBtn.textContent = 'Peta Jalan';
+                }
+                isSatellite = !isSatellite;
+            });
+        }
+
+        // Tombol Recenter (kiri bawah)
+        const recenterBtn = document.getElementById('map-recenter');
+        if (recenterBtn) {
+            recenterBtn.addEventListener('click', function () {
+                if (activeBounds) {
+                    map.fitBounds(activeBounds, { padding: [35, 35] });
+                } else {
+                    map.setView(centerAnjun, 15);
+                }
+            });
+        }
+    }
+
+    // Tombol Geser Slider SOTK
+    const track = document.getElementById('sotk-track');
+    const prevBtn = document.getElementById('sotk-prev');
+    const nextBtn = document.getElementById('sotk-next');
+
+    if (track && prevBtn && nextBtn) {
+        const scrollStep = 280;
+        prevBtn.addEventListener('click', () => track.scrollBy({ left: -scrollStep, behavior: 'smooth' }));
+        nextBtn.addEventListener('click', () => track.scrollBy({ left: scrollStep, behavior: 'smooth' }));
+    }
+});
+</script>
+@endpush
