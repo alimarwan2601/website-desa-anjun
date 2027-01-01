@@ -49,8 +49,6 @@
                         </div>
                     </div>
 
-                    
-
                     <?php if(!empty($complaint->admin_response ?? $complaint->response ?? $complaint->notes)): ?>
                         <div class="track-reply">
                             <span>Tanggapan Pemerintah Desa:</span>

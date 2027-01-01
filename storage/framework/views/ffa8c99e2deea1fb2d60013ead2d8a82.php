@@ -256,44 +256,81 @@
         <p>Total 4.816 jiwa terdiri dari 2.451 laki-laki dan 2.365 perempuan sesuai data Profil Desa Anjun tahun 2025.</p>
     </div>
 
-    <div class="demo-panel">
-        <div class="table-wrap">
-            <table class="demo-table">
-                <thead>
-                    <tr>
-                        <th>Kelompok Umur</th>
-                        <th>Laki-laki</th>
-                        <th>Perempuan</th>
-                        <th>Jumlah</th>
-                        <th>Proporsi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php $__currentLoopData = $demografi2025; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $row): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+    <div class="demo-tabs">
+        <button type="button" class="demo-tab-btn active" data-target="tab-grafik">Grafik Interaktif</button>
+        <button type="button" class="demo-tab-btn" data-target="tab-tabel">Tabel Rincian</button>
+    </div>
+
+    <!-- PANEL 1: GRAFIK (Default Aktif) -->
+    <div id="tab-grafik" class="demo-tab-panel active">
+        <div class="demo-charts-grid">
+            <div class="demo-card">
+                <div class="demo-card-head">
+                    <h3>Distribusi Kelompok Umur</h3>
+                    <span>Perbandingan Laki-Laki &amp; Perempuan (Jiwa)</span>
+                </div>
+                <div class="demo-canvas-bar">
+                    <canvas id="chartKelompokUmur"></canvas>
+                </div>
+            </div>
+
+            <div class="demo-card">
+                <div class="demo-card-head">
+                    <h3>Komposisi Jenis Kelamin</h3>
+                    <span>Total 4.816 Jiwa (Data 2025)</span>
+                </div>
+                <div class="demo-canvas-donut">
+                    <canvas id="chartJenisKelamin"></canvas>
+                </div>
+                <div class="demo-gender-summary">
+                    <div><span class="dot-male"></span><span>Laki-Laki</span><strong>2.451 (50,9%)</strong></div>
+                    <div><span class="dot-female"></span><span>Perempuan</span><strong>2.365 (49,1%)</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL 2: TABEL RINCIAN -->
+    <div id="tab-tabel" class="demo-tab-panel">
+        <div class="demo-panel">
+            <div class="table-wrap">
+                <table class="demo-table">
+                    <thead>
                         <tr>
-                            <td><strong><?php echo e($row['age']); ?></strong></td>
-                            <td><?php echo e(number_format($row['m'], 0, ',', '.')); ?></td>
-                            <td><?php echo e(number_format($row['f'], 0, ',', '.')); ?></td>
-                            <td><strong><?php echo e(number_format($row['t'], 0, ',', '.')); ?></strong></td>
-                            <td class="bar-cell">
-                                <div class="bar-track">
-                                    <span class="bar-fill" style="width: <?php echo e(min($row['pct'] * 10, 100)); ?>%"></span>
-                                </div>
-                                <span class="bar-pct"><?php echo e(number_format($row['pct'], 1, ',', '.')); ?>%</span>
-                            </td>
+                            <th>Kelompok Umur</th>
+                            <th>Laki-laki</th>
+                            <th>Perempuan</th>
+                            <th>Jumlah</th>
+                            <th>Proporsi</th>
                         </tr>
-                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <th>Total Keseluruhan</th>
-                        <th>2.451 Jiwa</th>
-                        <th>2.365 Jiwa</th>
-                        <th>4.816 Jiwa</th>
-                        <th>100%</th>
-                    </tr>
-                </tfoot>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php $__currentLoopData = $demografi2025; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $row): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <tr>
+                                <td><strong><?php echo e($row['age']); ?></strong></td>
+                                <td><?php echo e(number_format($row['m'], 0, ',', '.')); ?></td>
+                                <td><?php echo e(number_format($row['f'], 0, ',', '.')); ?></td>
+                                <td><strong><?php echo e(number_format($row['t'], 0, ',', '.')); ?></strong></td>
+                                <td class="bar-cell">
+                                    <div class="bar-track">
+                                        <span class="bar-fill" style="width: <?php echo e(min($row['pct'] * 10, 100)); ?>%"></span>
+                                    </div>
+                                    <span class="bar-pct"><?php echo e(number_format($row['pct'], 1, ',', '.')); ?>%</span>
+                                </td>
+                            </tr>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Total Keseluruhan</th>
+                            <th>2.451 Jiwa</th>
+                            <th>2.365 Jiwa</th>
+                            <th>4.816 Jiwa</th>
+                            <th>100%</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
         </div>
     </div>
 </section>
@@ -681,6 +718,82 @@ document.addEventListener('DOMContentLoaded', function () {
         const scrollStep = 280;
         prevBtn.addEventListener('click', () => track.scrollBy({ left: -scrollStep, behavior: 'smooth' }));
         nextBtn.addEventListener('click', () => track.scrollBy({ left: scrollStep, behavior: 'smooth' }));
+    }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // 1. Logika Pindah Tab
+    document.querySelectorAll('.demo-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.demo-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.demo-tab-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.target)?.classList.add('active');
+        });
+    });
+
+    if (typeof Chart === 'undefined') return;
+
+    const dataUmur = [
+        { umur: '0–4',   l: 61,  p: 48 },  { umur: '5–9',   l: 189, p: 213 },
+        { umur: '10–14', l: 232, p: 209 }, { umur: '15–19', l: 241, p: 199 },
+        { umur: '20–24', l: 224, p: 200 }, { umur: '25–29', l: 187, p: 178 },
+        { umur: '30–34', l: 195, p: 188 }, { umur: '35–39', l: 174, p: 180 },
+        { umur: '40–44', l: 228, p: 205 }, { umur: '45–49', l: 171, p: 176 },
+        { umur: '50–54', l: 164, p: 147 }, { umur: '55–59', l: 142, p: 144 },
+        { umur: '60–64', l: 101, p: 96 },  { umur: '65–69', l: 64,  p: 77 },
+        { umur: '70–74', l: 46,  p: 52 },  { umur: '>75',   l: 32,  p: 53 }
+    ];
+
+    const ctxBar = document.getElementById('chartKelompokUmur');
+    if (ctxBar) {
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: dataUmur.map(d => d.umur),
+                datasets: [
+                    { label: 'Laki-Laki', data: dataUmur.map(d => d.l), backgroundColor: '#1f6f50', borderRadius: 4 },
+                    { label: 'Perempuan', data: dataUmur.map(d => d.p), backgroundColor: '#d97706', borderRadius: 4 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'top', align: 'end' },
+                    tooltip: {
+                        callbacks: {
+                            afterBody: items => 'Total: ' + items.reduce((s, i) => s + i.parsed.y, 0) + ' jiwa'
+                        }
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+                    y: { beginAtZero: true, grid: { color: '#f1f5f9' } }
+                }
+            }
+        });
+    }
+
+    const ctxDonut = document.getElementById('chartJenisKelamin');
+    if (ctxDonut) {
+        new Chart(ctxDonut, {
+            type: 'doughnut',
+            data: {
+                labels: ['Laki-Laki', 'Perempuan'],
+                datasets: [{ data: [2451, 2365], backgroundColor: ['#1f6f50', '#d97706'], borderWidth: 2, borderColor: '#fff' }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '66%',
+                plugins: { legend: { display: false } }
+            }
+        });
     }
 });
 </script>

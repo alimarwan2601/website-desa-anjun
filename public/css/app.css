@@ -155,3 +155,26 @@
 .track-footer-link { margin-top: 20px; font-size: 14px; color: #6b7280; }
 .track-footer-link a { color: #1f6f50; font-weight: 600; text-decoration: none; }
 @media (max-width: 600px) { .track-form { flex-direction: column; } .track-meta { grid-template-columns: 1fr; } }
+
+/* ===== Tab & Grafik Demografi ===== */
+.demo-tabs { display: inline-flex; gap: 6px; background: #f1f5f2; padding: 5px; border-radius: 10px; margin: 20px 0; }
+.demo-tab-btn { border: none; background: transparent; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #4b5563; cursor: pointer; transition: .2s; }
+.demo-tab-btn.active { background: #1f6f50; color: #fff; }
+.demo-tab-panel { display: none; }
+.demo-tab-panel.active { display: block; }
+
+.demo-charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.demo-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; }
+.demo-card-head { margin-bottom: 14px; }
+.demo-card-head h3 { margin: 0 0 4px; font-size: 17px; color: #111827; }
+.demo-card-head span { font-size: 13px; color: #6b7280; }
+.demo-canvas-bar { position: relative; height: 320px; }
+.demo-canvas-donut { position: relative; height: 210px; margin-bottom: 14px; }
+.demo-gender-summary { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #f1f5f9; padding-top: 12px; font-size: 14px; }
+.demo-gender-summary > div { display: flex; align-items: center; gap: 8px; }
+.demo-gender-summary strong { margin-left: auto; }
+.dot-male, .dot-female { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot-male { background: #1f6f50; }
+.dot-female { background: #d97706; }
+
+@media (max-width: 900px) { .demo-charts-grid { grid-template-columns: 1fr; } }
