@@ -1,3 +1,4 @@
+
 <?php $__env->startSection('title','Pengaduan'); ?>
 <?php $__env->startSection('content'); ?><section class="page-hero complaint-hero"><div class="section-kicker light">KANAL ASPIRASI MASYARAKAT</div><h1>Suara warga,<br>perhatian desa.</h1><p>Gunakan formulir ini untuk menyampaikan pengaduan, masukan, atau informasi kepada Pemerintah Desa Anjun.</p></section><section class="section-wrap form-section"><div class="form-intro"><div class="section-kicker">FORM PENGADUAN</div><h2>Sampaikan laporan Anda.</h2><p>Isi informasi dengan jelas agar dapat ditindaklanjuti oleh perangkat desa. Hindari mengirimkan data pribadi yang tidak diperlukan.</p><div class="privacy-note"><strong>Perlu diketahui</strong><span>Pengaduan akan diterima oleh pengelola desa. Jangan mengirimkan informasi darurat melalui formulir ini.</span></div></div><form class="public-form" method="POST" action="<?php echo e(route('complaints.store')); ?>" enctype="multipart/form-data"><?php echo csrf_field(); ?><div class="form-row"><label>Nama lengkap <em>*</em><input name="name" value="<?php echo e(old('name')); ?>" required maxlength="120" placeholder="Masukkan nama Anda"><?php $__errorArgs = ['name'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
@@ -36,4 +37,4 @@ if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?></label><button class="btn btn-primary" type="submit">Kirim Pengaduan <span>↗</span></button></form></section><?php $__env->stopSection(); ?>
 
-<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\ali\OneDrive\Documents\website-desa-anjun\resources\views/complaints/create.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\website-desa-anjun\resources\views/complaints/create.blade.php ENDPATH**/ ?>

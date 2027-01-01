@@ -15,7 +15,7 @@
 <body class="login-body">
     <div class="login-card">
         <a class="brand" href="{{ route('home') }}">
-            <span class="brand-mark">A</span>
+            <img src="{{ asset('images/logo-purwakarta.png') }}" alt="Logo Purwakarta" class="brand-logo" style="width: 40px; height: 40px; object-fit: contain; flex-shrink: 0;">
             <span>
                 <strong>PEMERINTAH DESA ANJUN</strong>
                 <small>Panel Admin Desa</small>

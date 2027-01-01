@@ -19,6 +19,7 @@ Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
 Route::get('/berita/{news:slug}', [NewsController::class, 'show'])->name('news.show');
 Route::get('/pengaduan', [ComplaintController::class, 'create'])->name('complaints.create');
 Route::post('/pengaduan', [ComplaintController::class, 'store'])->middleware('throttle:5,1')->name('complaints.store');
+Route::get('/pengaduan/lacak', [ComplaintController::class, 'track'])->name('complaints.track');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');

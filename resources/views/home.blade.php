@@ -465,6 +465,7 @@
         <p>Sampaikan masukan atau laporan melalui kanal pengaduan resmi desa.</p>
     </div>
     <a href="{{ route('complaints.create') }}" class="btn btn-light">Sampaikan Pengaduan <span>↗</span></a>
+    <a href="{{ route('complaints.track') }}" class="btn-outline-light" style="margin-left:10px; color:#fff; border:1px solid rgba(255,255,255,.5); padding:10px 18px; border-radius:8px; text-decoration:none;">Cek Status Tiket</a>
 </section>
 @endsection
 

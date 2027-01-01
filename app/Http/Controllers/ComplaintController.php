@@ -8,6 +8,19 @@ use Illuminate\Support\Str;
 
 class ComplaintController extends Controller
 {
+
+    public function track(Request $request)
+{
+    $ticket = trim((string) $request->query('tiket', ''));
+    $complaint = null;
+
+    if ($ticket !== '') {
+        // PENTING: cek nama kolom tiket di tabel complaints lo (biasanya 'ticket_number' atau 'ticket_code')
+        $complaint = Complaint::where('ticket_number', $ticket)->first();
+    }
+
+    return view('complaints.track', compact('ticket', 'complaint'));
+}
     public function create() { return view('complaints.create'); }
     public function store(Request $request)
     {
