@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
                 'website' => 'https://anjun.desa.id',
                 'head_name' => 'Engkos Kosasih, S.IP',
                 'welcome_title' => 'Wilujeng Sumping di Desa Anjun',
-                'welcome_text' => "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSelamat datang di Website Resmi Pemerintah Desa Anjun. Website ini hadir sebagai sarana informasi, komunikasi, dan pelayanan publik bagi masyarakat. Kami berkomitmen mewujudkan pemerintahan desa yang transparan, profesional, dan responsif dalam memberikan pelayanan terbaik.\n\nMari bersama-sama membangun Desa Anjun yang maju, mandiri, dan sejahtera.",
+                'welcome_text' => "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSelamat datang di Website Resmi Pemerintah Desa Anjun. Website ini hadir sebagai sarana informasi, komunikasi, dan pelayanan publik bagi masyarakat. Kami berkomitmen mewujudkan pemerintahan desa yang transparan, profesional, dan responsif dalam memberikan pelayanan terbaik.\n\nMari bersama-sama membangun Desa Anjun yang maju, mandiri, dan sejahtera. \n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.",
                 'history' => "Desa Anjun adalah salah satu desa di Kecamatan Plered, Kabupaten Purwakarta dengan luas wilayah sekitar 97 Ha. Kata \"Anjun\" menurut sebagian ahli sejarah berasal dari kata \"Panjunan\" yang berarti tempat membuat \"Buyung\" (wadah air dari tanah liat), atau dikaitkan dengan seorang Pangeran asal Cirebon yang mengajarkan Islam sekaligus keahlian kerajinan tanah liat kepada pengikutnya.\n\nDesa Anjun resmi terbentuk pada tahun 1977 akibat pesatnya pertumbuhan penduduk di sekitar Pasar Plered dan sentra industri keramik Kampung Anjun. Wilayahnya merupakan hasil pemekaran dari Desa Liunggunung di sebelah utara dan Desa Plered di sebelah selatan.",
                 'vision' => 'Gotong Royong Membangun Desa Yang Jujur, Adil, Makmur Sejahtera Menuju Perubahan Dan Kemandirian.',
                 'mission' => "Mewujudkan Pemerintahan Desa yang jujur dan berwibawa dengan pengambilan keputusan yang cepat dan tepat.\nMengedepankan kejujuran dan musyawarah mufakat dalam kehidupan sehari-hari baik dengan pemerintahan maupun dengan masyarakat Desa.\nMeningkatkan profesionalitas dan mengaktifkan seluruh perangkat Desa.\nMewujudkan sarana dan prasarana Desa yang memadai.\nMewujudkan Perekonomian dan kesejahteraan masyarakat Desa.\nMeningkatkan Pelayanan masyarakat Desa secara maksimal.\nMeningkatkan Kehidupan Desa yang dinamis dalam segi keagamaan dan kebudayaan.",
@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
                 'population_male' => 2451,
                 'population_female' => 2365,
                 'area_hectares' => 97,
-                'sotk_text' => 'Struktur Organisasi dan Tata Kerja (SOTK) perangkat desa aktif sedang dalam proses pembaruan berdasarkan dokumen resmi terbaru Pemerintah Desa Anjun.',
+                'sotk_text' => 'Perangkat Pemerintah Desa Anjun, Kecamatan Plered, Kabupaten Purwakarta.',
             ]
         );
 

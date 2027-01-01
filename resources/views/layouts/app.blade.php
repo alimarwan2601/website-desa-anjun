@@ -51,6 +51,7 @@
         </div>
         <div>
             <strong>Kontak</strong>
+            <span>Jam layanan: Senin - Jumat, 08.00 - 15.00 WIB</span>
             <span>{{ $profile->email ?? 'desaanjun00@gmail.com' }}</span>
             <span>Desa Anjun, Kecamatan Plered</span>
             <span>Kabupaten Purwakarta, Jawa Barat</span>

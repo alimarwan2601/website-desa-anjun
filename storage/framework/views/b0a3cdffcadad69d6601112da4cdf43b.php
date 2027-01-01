@@ -59,35 +59,80 @@
 </section>
 
 <section class="welcome section-wrap" id="profil">
-    <div class="section-kicker">SAMBUTAN KEPALA DESA</div>
-    <div class="welcome-grid">
+    <div class="sb">
+        <div class="sb-foto">
+            <img src="<?php echo e(asset('images/sotk/kades-sambutan.png')); ?>" alt="Kepala Desa Anjun">
+        </div>
         <div>
-            <h2><?php echo e($profile->welcome_title ?? 'Selamat datang di Website Resmi Desa Anjun'); ?></h2>
-            <div class="lead welcome-body"><?php echo nl2br(e($profile->welcome_text ?? 'Website ini menjadi sarana informasi dan komunikasi bagi masyarakat Desa Anjun.')); ?></div>
-            <p class="signature">
-                <?php echo e($profile->head_name ?? 'Engkos Kosasih, S.IP'); ?>
-
-                <small>Kepala Desa Anjun (Periode 2021 – Sekarang)</small>
-            </p>
+            <h2>Sambutan Kepala Desa Anjun</h2>
+            <strong><?php echo e($profile->head_name ?? 'Engkos Kosasih, S.IP'); ?></strong><br>
+            <small>Kepala Desa Anjun (Periode 2021 – Sekarang)</small>
+            <div class="sb-teks" tabindex="0">
+                <?php $__currentLoopData = preg_split('/\r\n|\r|\n/', $profile->welcome_text ?? 'Sambutan belum diisi.'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $baris): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                    <?php if(str_starts_with($baris, '- ')): ?>
+                        <?php
+                            [$judul, $isi] = array_pad(explode(':', substr($baris, 2), 2), 2, '');
+                        ?>
+                        <p style="margin:0 0 4px 18px">• <b><?php echo e($judul); ?><?php echo e($isi ? ':' : ''); ?></b><?php echo e($isi); ?></p>
+                    <?php elseif(trim($baris) !== ''): ?>
+                        <p><?php echo e($baris); ?></p>
+                    <?php endif; ?>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            </div>
         </div>
-        <div class="welcome-note">
-            <span class="quote-mark">“</span>
+    </div>
+
+    <style>
+    .sb{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:center;margin-top:24px}
+    .sb-foto{position:relative;width:100%;max-width:360px;aspect-ratio:1;margin:auto}
+    .sb-foto::before{content:"";position:absolute;inset:0;border-radius:50%;background:#eef1ec;box-shadow:0 16px 36px #0001}
+    .sb-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom;border-radius:0 0 50% 50%}
+    .sb h2{color:#1f4d39;margin:0 0 10px}
+    .sb-teks{height:230px;overflow-y:auto;margin-top:18px;padding-right:14px;line-height:1.8}
+    @media(max-width:760px){.sb{grid-template-columns:1fr;gap:24px}.sb-foto{max-width:260px}}
+    </style>
+
+    <script>
+    (() => {
+        const box = document.querySelector('.sb-teks');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let stop = false, wait = 0;
+        ['mouseenter','touchstart','focus'].forEach(e => box.addEventListener(e, () => stop = true));
+        ['mouseleave','touchend','blur'].forEach(e => box.addEventListener(e, () => stop = false));
+        setInterval(() => {
+            if (stop) return;
+            const bawah = box.scrollTop + box.clientHeight >= box.scrollHeight - 1;
+            if (bawah) { if (++wait > 40) { box.scrollTop = 0; wait = 0; } }
+            else box.scrollTop += 1;
+        }, 60);
+    })();
+    </script>
+
+    <div class="vm">
+        <div class="vm-visi">
+            <h3>Visi</h3>
             <p><?php echo e($profile->vision ?? 'Gotong Royong Membangun Desa Yang Jujur, Adil, Makmur Sejahtera Menuju Perubahan Dan Kemandirian.'); ?></p>
-            <span class="note-rule"></span>
-            <small>VISI DESA ANJUN</small>
+        </div>
+        <div>
+            <h3>Misi</h3>
+            <ol class="vm-misi">
+                <?php $__currentLoopData = $missions; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $misi): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                    <li><b><?php echo e($loop->iteration); ?></b><span><?php echo e($misi); ?></span></li>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            </ol>
         </div>
     </div>
 
-    <?php if(count($missions)): ?>
-    <div class="mission-box">
-        <div class="section-kicker">MISI DESA ANJUN</div>
-        <ol class="mission-list">
-            <?php $__currentLoopData = $missions; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $misi): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                <li><?php echo e($misi); ?></li>
-            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-        </ol>
-    </div>
-    <?php endif; ?>
+    <style>
+    .vm{max-width:900px;margin:72px auto 0;padding-top:40px;border-top:1px solid #e2e8e0}
+    .vm h3{font:700 13px Manrope,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#4b7560;margin:0 0 14px;text-align:center}
+    .vm-visi{text-align:center;margin-bottom:44px}
+    .vm-visi p{font:600 20px/1.7 Manrope,sans-serif;color:#2b332d;max-width:640px;margin:0 auto}
+    .vm-misi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+    .vm-misi li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #e8ede6}
+    .vm-misi b{flex:0 0 30px;height:30px;border-radius:50%;background:#eef1ec;color:#1f4d39;font-size:13px;display:grid;place-items:center}
+    @media(max-width:760px){.vm{margin-top:48px}.vm-visi p{font-size:18px}.vm-misi{grid-template-columns:1fr}}
+    </style>
 </section>
 
 <section class="stats-band">
@@ -254,62 +299,21 @@
 </section>
 
 <?php
-    $perangkatDesa = [
-        [
-            'nama' => $profile->head_name ?? 'Engkos Kosasih, S.IP',
-            'jabatan' => 'Kepala Desa',
-            'foto' => 'images/sotk/kades.jpg',
-            'inisial' => 'EK',
-        ],
-        [
-            'nama' => 'Belum Diisi',
-            'jabatan' => 'Sekretaris Desa',
-            'foto' => 'images/sotk/sekdes.jpg',
-            'inisial' => 'SD',
-        ],
-        [
-            'nama' => 'Belum Diisi',
-            'jabatan' => 'Kasi Pemerintahan',
-            'foto' => 'images/sotk/kasi-pemerintahan.jpg',
-            'inisial' => 'KP',
-        ],
-        [
-            'nama' => 'Belum Diisi',
-            'jabatan' => 'Kasi Kesejahteraan',
-            'foto' => 'images/sotk/kasi-kesejahteraan.jpg',
-            'inisial' => 'KK',
-        ],
-        [
-            'nama' => 'Belum Diisi',
-            'jabatan' => 'Kasi Pelayanan',
-            'foto' => 'images/sotk/kasi-pelayanan.jpg',
-            'inisial' => 'PL',
-        ],
-        [
-            'nama' => 'Belum Diisi',
-            'jabatan' => 'Kaur Keuangan',
-            'foto' => 'images/sotk/kaur-keuangan.jpg',
-            'inisial' => 'KU',
-        ],
-        [
-            'nama' => 'Belum Diisi',
-            'jabatan' => 'Kaur TU & Umum',
-            'foto' => 'images/sotk/kaur-umum.jpg',
-            'inisial' => 'TU',
-        ],
-        [
-            'nama' => 'Belum Diisi',
-            'jabatan' => 'Kepala Dusun I',
-            'foto' => 'images/sotk/kadus-1.jpg',
-            'inisial' => 'D1',
-        ],
-        [
-            'nama' => 'Belum Diisi',
-            'jabatan' => 'Kepala Dusun II',
-            'foto' => 'images/sotk/kadus-2.jpg',
-            'inisial' => 'D2',
-        ],
-    ];
+    $perangkatDesa = collect([
+        [$profile->head_name ?? 'Engkos Kosasih, S.IP', 'Kepala Desa', 'kades', 'EK'],
+        ['Yogi Sihabulmillah', 'Sekretaris Desa', 'sekdes', 'YS'],
+        ['Eliska Krismawati', 'Kasi Pemerintahan', 'kasi-pemerintahan', 'EK'],
+        ['Iis Risne', 'Kasi Kesejahteraan', 'kasi-kesejahteraan', 'IR'],
+        ['Febi Febriani', 'Kasi Pelayanan', 'kasi-pelayanan', 'FF'],
+        ['Sri Karismawati', 'Kaur Keuangan', 'kaur-keuangan', 'SK'],
+        ['Padli Samsa', 'Kaur TU & Umum', 'kaur-umum', 'PS'],
+        ['Idzhar Ahmad Mubarok', 'Kaur Perencanaan', 'kaur-perencanaan', 'IA'],
+        ['M. Gilang Saputra', 'Kepala Dusun I', 'kadus-1', 'GS'],
+        ['Tahyudin', 'Kepala Dusun II', 'kadus-2', 'TY'],
+    ])->map(fn ($p) => [
+        'nama' => $p[0], 'jabatan' => $p[1],
+        'foto' => "images/sotk/{$p[2]}.png", 'inisial' => $p[3],
+    ]);
 ?>
 
 <section class="section-wrap governance-section" id="sotk">
@@ -565,26 +569,20 @@ document.addEventListener('DOMContentLoaded', function () {
             {
                 nama: 'Kantor Desa Anjun',
                 kategori: 'Pemerintahan',
-                coords: [-6.632222, 107.395833],
+                coords: [-6.6382315, 107.3915586],
                 ket: 'Pusat pelayanan administrasi Pemerintah Desa Anjun, Kec. Plered.'
             },
             {
-                nama: 'Sentra Kerajinan Gerabah & Keramik',
+                nama: 'Wisata Hutan Pelangi',
                 kategori: 'Potensi Ekonomi',
-                coords: [-6.631100, 107.393600],
+                coords: [-6.634352563799183, 107.39749976499951],
                 ket: 'Kawasan pengrajin tanah liat khas Desa Anjun (Panjunan).'
             },
             {
-                nama: 'Wilayah Kedusunan I',
-                kategori: 'Wilayah Administratif',
-                coords: [-6.629500, 107.394800],
-                ket: 'Luas 48,8 Ha · Terdiri dari 2 RW dan 10 RT.'
-            },
-            {
-                nama: 'Wilayah Kedusunan II',
-                kategori: 'Wilayah Administratif',
-                coords: [-6.633800, 107.397200],
-                ket: 'Luas 48,2 Ha · Terdiri dari 2 RW dan 10 RT.'
+                nama: 'Gunung Cupu',
+                kategori: 'Potensi Ekonomi',
+                coords: [-6.6322091514206125, 107.39890109015431],
+                ket: 'Bukit hijau di Desa Anjun, dengan Hutan Pelangi di bagian kakinya.'
             }
         ];
 
@@ -686,4 +684,4 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <?php $__env->stopPush(); ?>
-<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\website-desa-anjun\resources\views/home.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\ali\OneDrive\Documents\website-desa-anjun\resources\views/home.blade.php ENDPATH**/ ?>

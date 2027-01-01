@@ -51,6 +51,7 @@
         </div>
         <div>
             <strong>Kontak</strong>
+            <span>Jam layanan: Senin - Jumat, 08.00 - 15.00 WIB</span>
             <span><?php echo e($profile->email ?? 'desaanjun00@gmail.com'); ?></span>
             <span>Desa Anjun, Kecamatan Plered</span>
             <span>Kabupaten Purwakarta, Jawa Barat</span>
@@ -69,4 +70,4 @@
 <script src="<?php echo e(asset('js/app.js')); ?>"></script>
 <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
-</html><?php /**PATH C:\laragon\www\website-desa-anjun\resources\views/layouts/app.blade.php ENDPATH**/ ?>
+</html><?php /**PATH C:\Users\ali\OneDrive\Documents\website-desa-anjun\resources\views/layouts/app.blade.php ENDPATH**/ ?>
