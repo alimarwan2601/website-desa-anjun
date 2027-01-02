@@ -1,5 +1,0 @@
-
-<?php $__env->startSection('title','Pengaduan Terkirim'); ?>
-<?php $__env->startSection('content'); ?><section class="success-wrap"><div class="success-icon">✓</div><div class="section-kicker">PENGADUAN TERCATAT</div><h1>Terima kasih telah<br>menyampaikan laporan.</h1><p>Pengaduan Anda sudah tersimpan. Simpan nomor tiket berikut untuk referensi saat menghubungi pihak desa.</p><div class="ticket-box"><small>NOMOR TIKET</small><strong><?php echo e($complaint->ticket_number); ?></strong></div><a class="btn btn-primary" href="<?php echo e(route('home')); ?>">Kembali ke Beranda</a></section><?php $__env->stopSection(); ?>
-
-<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\website-desa-anjun\resources\views/complaints/success.blade.php ENDPATH**/ ?>

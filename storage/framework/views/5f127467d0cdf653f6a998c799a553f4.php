@@ -37,7 +37,7 @@
     <div class="footer-inner">
         <div>
             <a class="brand footer-brand" href="<?php echo e(route('home')); ?>">
-                <img src="{{ asset('images/logo-purwakarta.png') }}" alt="Logo Purwakarta" class="brand-logo" style="width: 40px; height: 40px; object-fit: contain; flex-shrink: 0;">
+                <img src="<?php echo e(asset('images/logo-purwakarta.png')); ?>" alt="Logo Purwakarta" class="brand-logo" style="width: 40px; height: 40px; object-fit: contain; flex-shrink: 0;">
                 <span><strong>DESA ANJUN</strong><small>Kecamatan Plered, Purwakarta</small></span>
             </a>
             <p>Media informasi, transparansi, dan komunikasi Pemerintah Desa Anjun.</p>
